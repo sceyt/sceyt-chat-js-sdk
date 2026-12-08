@@ -17416,7 +17416,7 @@ declare namespace bin_proto {
 	/** Properties of a StatsSampleBlock. */
 	interface IStatsSampleBlock {
 		/** StatsSampleBlock connectionId */
-		connectionId?: (number | null);
+		connectionId?: (string | null);
 		/** StatsSampleBlock statsObjectId */
 		statsObjectId?: (string | null);
 		/** StatsSampleBlock stream */
@@ -17440,7 +17440,7 @@ declare namespace bin_proto {
 		 */
 		constructor(properties?: bin_proto.IStatsSampleBlock);
 		/** StatsSampleBlock connectionId. */
-		public connectionId: number;
+		public connectionId: string;
 		/** StatsSampleBlock statsObjectId. */
 		public statsObjectId: string;
 		/** StatsSampleBlock stream. */
