@@ -321,6 +321,23 @@ interface ICallDetailRecord {
  * Pass to {@link SceytChat.sendCallTelemetry}.
  */
 type ICallTelemetryBatch = bin_proto.ITelemetryBatch;
+/**
+ * Call events and log lines of one join attempt, as the `CallDiagnosticsBatch` of `call_diagnostics.proto`.
+ * Pass to {@link SceytChat.sendCallDiagnostics}.
+ */
+type ICallDiagnosticsBatch = bin_proto.ICallDiagnosticsBatch;
+/**
+ * One call, signaling or WebRTC event in a {@link ICallDiagnosticsBatch}, as the `CallEvent` of
+ * `call_diagnostics.proto`.
+ */
+type ICallEvent = bin_proto.ICallEvent;
+/** One SDK log line in a {@link ICallDiagnosticsBatch}, as the `LogLine` of `call_diagnostics.proto`. */
+type ICallLogLine = bin_proto.ILogLine;
+/**
+ * Which log lines a {@link ICallDiagnosticsBatch} carries, as the `DiagnosticLogSettings` of
+ * `call_diagnostics.proto`.
+ */
+type ICallDiagnosticLogSettings = bin_proto.IDiagnosticLogSettings;
 interface ICDRRequest {
 	/** Optional request identifier. */
 	id?: string;
@@ -17666,10 +17683,2160 @@ declare namespace bin_proto {
 		StatFieldFrameWidth = 60,
 		StatFieldFrameHeight = 61,
 		StatFieldFramesPerSecond = 62,
+		StatFieldTargetFramesPerSecond = 63,
 		StatFieldCurrentRoundTripTime = 70,
 		StatFieldAvailableOutgoingBitrate = 71,
 		StatFieldPathBytesSent = 72,
 		StatFieldPathBytesReceived = 73
+	}
+	/** Properties of a CallDiagnosticsBatch. */
+	interface ICallDiagnosticsBatch {
+		/** CallDiagnosticsBatch batchId */
+		batchId?: (string | null);
+		/** CallDiagnosticsBatch callId */
+		callId?: (string | null);
+		/** CallDiagnosticsBatch callSessionId */
+		callSessionId?: (string | null);
+		/** CallDiagnosticsBatch joinAttemptId */
+		joinAttemptId?: (string | null);
+		/** CallDiagnosticsBatch seq */
+		seq?: (number | null);
+		/** CallDiagnosticsBatch attemptStartedAtMs */
+		attemptStartedAtMs?: (Long | null);
+		/** CallDiagnosticsBatch sentAtMs */
+		sentAtMs?: (Long | null);
+		/** CallDiagnosticsBatch sendCount */
+		sendCount?: (number | null);
+		/** CallDiagnosticsBatch context */
+		context?: (bin_proto.IClientContext | null);
+		/** CallDiagnosticsBatch events */
+		events?: (bin_proto.ICallEvent[] | null);
+		/** CallDiagnosticsBatch logLines */
+		logLines?: (bin_proto.ILogLine[] | null);
+		/** CallDiagnosticsBatch logSettings */
+		logSettings?: (bin_proto.IDiagnosticLogSettings | null);
+	}
+	/** Represents a CallDiagnosticsBatch. */
+	class CallDiagnosticsBatch implements ICallDiagnosticsBatch {
+		/**
+		 * Constructs a new CallDiagnosticsBatch.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ICallDiagnosticsBatch);
+		/** CallDiagnosticsBatch batchId. */
+		public batchId: string;
+		/** CallDiagnosticsBatch callId. */
+		public callId: string;
+		/** CallDiagnosticsBatch callSessionId. */
+		public callSessionId: string;
+		/** CallDiagnosticsBatch joinAttemptId. */
+		public joinAttemptId: string;
+		/** CallDiagnosticsBatch seq. */
+		public seq: number;
+		/** CallDiagnosticsBatch attemptStartedAtMs. */
+		public attemptStartedAtMs: Long;
+		/** CallDiagnosticsBatch sentAtMs. */
+		public sentAtMs: Long;
+		/** CallDiagnosticsBatch sendCount. */
+		public sendCount: number;
+		/** CallDiagnosticsBatch context. */
+		public context?: (bin_proto.IClientContext | null);
+		/** CallDiagnosticsBatch events. */
+		public events: bin_proto.ICallEvent[];
+		/** CallDiagnosticsBatch logLines. */
+		public logLines: bin_proto.ILogLine[];
+		/** CallDiagnosticsBatch logSettings. */
+		public logSettings?: (bin_proto.IDiagnosticLogSettings | null);
+		/**
+		 * Creates a new CallDiagnosticsBatch instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns CallDiagnosticsBatch instance
+		 */
+		public static create(properties?: bin_proto.ICallDiagnosticsBatch): bin_proto.CallDiagnosticsBatch;
+		/**
+		 * Encodes the specified CallDiagnosticsBatch message. Does not implicitly {@link bin_proto.CallDiagnosticsBatch.verify|verify} messages.
+		 * @param message CallDiagnosticsBatch message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ICallDiagnosticsBatch, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified CallDiagnosticsBatch message, length delimited. Does not implicitly {@link bin_proto.CallDiagnosticsBatch.verify|verify} messages.
+		 * @param message CallDiagnosticsBatch message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ICallDiagnosticsBatch, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a CallDiagnosticsBatch message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns CallDiagnosticsBatch
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.CallDiagnosticsBatch;
+		/**
+		 * Decodes a CallDiagnosticsBatch message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns CallDiagnosticsBatch
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.CallDiagnosticsBatch;
+		/**
+		 * Verifies a CallDiagnosticsBatch message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a CallDiagnosticsBatch message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns CallDiagnosticsBatch
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.CallDiagnosticsBatch;
+		/**
+		 * Creates a plain object from a CallDiagnosticsBatch message. Also converts values to other types if specified.
+		 * @param message CallDiagnosticsBatch
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.CallDiagnosticsBatch, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this CallDiagnosticsBatch to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a DiagnosticLogSettings. */
+	interface IDiagnosticLogSettings {
+		/** DiagnosticLogSettings debugMode */
+		debugMode?: (boolean | null);
+		/** DiagnosticLogSettings logLevel */
+		logLevel?: (bin_proto.TelemetryLevel | null);
+	}
+	/** Represents a DiagnosticLogSettings. */
+	class DiagnosticLogSettings implements IDiagnosticLogSettings {
+		/**
+		 * Constructs a new DiagnosticLogSettings.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IDiagnosticLogSettings);
+		/** DiagnosticLogSettings debugMode. */
+		public debugMode: boolean;
+		/** DiagnosticLogSettings logLevel. */
+		public logLevel: bin_proto.TelemetryLevel;
+		/**
+		 * Creates a new DiagnosticLogSettings instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns DiagnosticLogSettings instance
+		 */
+		public static create(properties?: bin_proto.IDiagnosticLogSettings): bin_proto.DiagnosticLogSettings;
+		/**
+		 * Encodes the specified DiagnosticLogSettings message. Does not implicitly {@link bin_proto.DiagnosticLogSettings.verify|verify} messages.
+		 * @param message DiagnosticLogSettings message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IDiagnosticLogSettings, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified DiagnosticLogSettings message, length delimited. Does not implicitly {@link bin_proto.DiagnosticLogSettings.verify|verify} messages.
+		 * @param message DiagnosticLogSettings message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IDiagnosticLogSettings, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a DiagnosticLogSettings message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns DiagnosticLogSettings
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.DiagnosticLogSettings;
+		/**
+		 * Decodes a DiagnosticLogSettings message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns DiagnosticLogSettings
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.DiagnosticLogSettings;
+		/**
+		 * Verifies a DiagnosticLogSettings message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a DiagnosticLogSettings message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns DiagnosticLogSettings
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.DiagnosticLogSettings;
+		/**
+		 * Creates a plain object from a DiagnosticLogSettings message. Also converts values to other types if specified.
+		 * @param message DiagnosticLogSettings
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.DiagnosticLogSettings, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this DiagnosticLogSettings to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** TelemetryLevel enum. */
+	enum TelemetryLevel {
+		TelemetryLevelUnspecified = 0,
+		TelemetryLevelDebug = 1,
+		TelemetryLevelInfo = 2,
+		TelemetryLevelWarning = 3,
+		TelemetryLevelError = 4
+	}
+	/** Properties of a CallEvent. */
+	interface ICallEvent {
+		/** CallEvent seq */
+		seq?: (number | null);
+		/** CallEvent offsetMs */
+		offsetMs?: (Long | null);
+		/** CallEvent name */
+		name?: (bin_proto.CallEventName | null);
+		/** CallEvent level */
+		level?: (bin_proto.TelemetryLevel | null);
+		/** CallEvent connectionId */
+		connectionId?: (string | null);
+		/** CallEvent requestId */
+		requestId?: (string | null);
+		/** CallEvent outcome */
+		outcome?: (bin_proto.IOutcome | null);
+		/** CallEvent signal */
+		signal?: (bin_proto.ISignalInfo | null);
+		/** CallEvent state */
+		state?: (bin_proto.IStateChange | null);
+		/** CallEvent connection */
+		connection?: (bin_proto.IConnectionInfo | null);
+		/** CallEvent selectedPath */
+		selectedPath?: (bin_proto.ISelectedPath | null);
+		/** CallEvent iceGathering */
+		iceGathering?: (bin_proto.IIceGathering | null);
+		/** CallEvent track */
+		track?: (bin_proto.ITrackInfo | null);
+		/** CallEvent participantMedia */
+		participantMedia?: (bin_proto.IParticipantMedia | null);
+		/** CallEvent network */
+		network?: (bin_proto.INetworkChange | null);
+		/** CallEvent appState */
+		appState?: (bin_proto.IAppStateChange | null);
+		/** CallEvent device */
+		device?: (bin_proto.IDeviceChange | null);
+		/** CallEvent codec */
+		codec?: (bin_proto.ICodecInfo | null);
+		/** CallEvent end */
+		end?: (bin_proto.IEndInfo | null);
+		/** CallEvent drop */
+		drop?: (bin_proto.ITelemetryDrop | null);
+		/** CallEvent appEvent */
+		appEvent?: (bin_proto.IAppEvent | null);
+	}
+	/** Represents a CallEvent. */
+	class CallEvent implements ICallEvent {
+		/**
+		 * Constructs a new CallEvent.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ICallEvent);
+		/** CallEvent seq. */
+		public seq: number;
+		/** CallEvent offsetMs. */
+		public offsetMs: Long;
+		/** CallEvent name. */
+		public name: bin_proto.CallEventName;
+		/** CallEvent level. */
+		public level: bin_proto.TelemetryLevel;
+		/** CallEvent connectionId. */
+		public connectionId: string;
+		/** CallEvent requestId. */
+		public requestId: string;
+		/** CallEvent outcome. */
+		public outcome?: (bin_proto.IOutcome | null);
+		/** CallEvent signal. */
+		public signal?: (bin_proto.ISignalInfo | null);
+		/** CallEvent state. */
+		public state?: (bin_proto.IStateChange | null);
+		/** CallEvent connection. */
+		public connection?: (bin_proto.IConnectionInfo | null);
+		/** CallEvent selectedPath. */
+		public selectedPath?: (bin_proto.ISelectedPath | null);
+		/** CallEvent iceGathering. */
+		public iceGathering?: (bin_proto.IIceGathering | null);
+		/** CallEvent track. */
+		public track?: (bin_proto.ITrackInfo | null);
+		/** CallEvent participantMedia. */
+		public participantMedia?: (bin_proto.IParticipantMedia | null);
+		/** CallEvent network. */
+		public network?: (bin_proto.INetworkChange | null);
+		/** CallEvent appState. */
+		public appState?: (bin_proto.IAppStateChange | null);
+		/** CallEvent device. */
+		public device?: (bin_proto.IDeviceChange | null);
+		/** CallEvent codec. */
+		public codec?: (bin_proto.ICodecInfo | null);
+		/** CallEvent end. */
+		public end?: (bin_proto.IEndInfo | null);
+		/** CallEvent drop. */
+		public drop?: (bin_proto.ITelemetryDrop | null);
+		/** CallEvent appEvent. */
+		public appEvent?: (bin_proto.IAppEvent | null);
+		/** CallEvent payload. */
+		public payload?: ("signal" | "state" | "connection" | "selectedPath" | "iceGathering" | "track" | "participantMedia" | "network" | "appState" | "device" | "codec" | "end" | "drop" | "appEvent");
+		/**
+		 * Creates a new CallEvent instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns CallEvent instance
+		 */
+		public static create(properties?: bin_proto.ICallEvent): bin_proto.CallEvent;
+		/**
+		 * Encodes the specified CallEvent message. Does not implicitly {@link bin_proto.CallEvent.verify|verify} messages.
+		 * @param message CallEvent message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ICallEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified CallEvent message, length delimited. Does not implicitly {@link bin_proto.CallEvent.verify|verify} messages.
+		 * @param message CallEvent message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ICallEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a CallEvent message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns CallEvent
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.CallEvent;
+		/**
+		 * Decodes a CallEvent message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns CallEvent
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.CallEvent;
+		/**
+		 * Verifies a CallEvent message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a CallEvent message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns CallEvent
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.CallEvent;
+		/**
+		 * Creates a plain object from a CallEvent message. Also converts values to other types if specified.
+		 * @param message CallEvent
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.CallEvent, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this CallEvent to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** CallEventName enum. */
+	enum CallEventName {
+		CallEventNameUnspecified = 0,
+		CallEventNameChatConnect = 1,
+		CallEventNameCallCreate = 2,
+		CallEventNameCallJoin = 3,
+		CallEventNameNegotiation = 4,
+		CallEventNameIceConnect = 5,
+		CallEventNameFirstMedia = 6,
+		CallEventNameReconnect = 7,
+		CallEventNameMicChange = 8,
+		CallEventNameCameraChange = 9,
+		CallEventNameScreenShareChange = 10,
+		CallEventNameMediaFlowSwitch = 11,
+		CallEventNameMediaPermission = 12,
+		CallEventNameJoinAttemptEnded = 13,
+		CallEventNameSignalSent = 20,
+		CallEventNameSignalReceived = 21,
+		CallEventNameConnectionCreated = 30,
+		CallEventNameConnectionClosed = 31,
+		CallEventNamePeerConnectionState = 32,
+		CallEventNameIceConnectionState = 33,
+		CallEventNameIceGatheringDone = 34,
+		CallEventNameIceCandidateError = 35,
+		CallEventNameSelectedPathChanged = 36,
+		CallEventNameDtlsState = 37,
+		CallEventNameSdpApplied = 38,
+		CallEventNameLocalTrack = 40,
+		CallEventNameRemoteTrack = 41,
+		CallEventNameCodecChanged = 42,
+		CallEventNameParticipantMedia = 43,
+		CallEventNameParticipantState = 44,
+		CallEventNameCallState = 45,
+		CallEventNameNetworkChanged = 50,
+		CallEventNameAppStateChanged = 51,
+		CallEventNameDeviceChanged = 52,
+		CallEventNameTelemetryDropped = 60,
+		CallEventNameAppEvent = 70,
+		CallEventNameSdkError = 80
+	}
+	/** Properties of an Outcome. */
+	interface IOutcome {
+		/** Outcome status */
+		status?: (bin_proto.OutcomeStatus | null);
+		/** Outcome durationMs */
+		durationMs?: (number | null);
+		/** Outcome attempt */
+		attempt?: (number | null);
+		/** Outcome error */
+		error?: (bin_proto.IErrorInfo | null);
+	}
+	/** Represents an Outcome. */
+	class Outcome implements IOutcome {
+		/**
+		 * Constructs a new Outcome.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IOutcome);
+		/** Outcome status. */
+		public status: bin_proto.OutcomeStatus;
+		/** Outcome durationMs. */
+		public durationMs: number;
+		/** Outcome attempt. */
+		public attempt: number;
+		/** Outcome error. */
+		public error?: (bin_proto.IErrorInfo | null);
+		/**
+		 * Creates a new Outcome instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns Outcome instance
+		 */
+		public static create(properties?: bin_proto.IOutcome): bin_proto.Outcome;
+		/**
+		 * Encodes the specified Outcome message. Does not implicitly {@link bin_proto.Outcome.verify|verify} messages.
+		 * @param message Outcome message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IOutcome, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified Outcome message, length delimited. Does not implicitly {@link bin_proto.Outcome.verify|verify} messages.
+		 * @param message Outcome message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IOutcome, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an Outcome message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns Outcome
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.Outcome;
+		/**
+		 * Decodes an Outcome message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns Outcome
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.Outcome;
+		/**
+		 * Verifies an Outcome message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an Outcome message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns Outcome
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.Outcome;
+		/**
+		 * Creates a plain object from an Outcome message. Also converts values to other types if specified.
+		 * @param message Outcome
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.Outcome, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this Outcome to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** OutcomeStatus enum. */
+	enum OutcomeStatus {
+		OutcomeStatusUnspecified = 0,
+		OutcomeStatusAttempt = 1,
+		OutcomeStatusSuccess = 2,
+		OutcomeStatusFailure = 3,
+		OutcomeStatusCancelled = 4
+	}
+	/** Properties of an ErrorInfo. */
+	interface IErrorInfo {
+		/** ErrorInfo code */
+		code?: (number | null);
+		/** ErrorInfo message */
+		message?: (string | null);
+		/** ErrorInfo terminal */
+		terminal?: (boolean | null);
+	}
+	/** Represents an ErrorInfo. */
+	class ErrorInfo implements IErrorInfo {
+		/**
+		 * Constructs a new ErrorInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IErrorInfo);
+		/** ErrorInfo code. */
+		public code: number;
+		/** ErrorInfo message. */
+		public message: string;
+		/** ErrorInfo terminal. */
+		public terminal: boolean;
+		/**
+		 * Creates a new ErrorInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns ErrorInfo instance
+		 */
+		public static create(properties?: bin_proto.IErrorInfo): bin_proto.ErrorInfo;
+		/**
+		 * Encodes the specified ErrorInfo message. Does not implicitly {@link bin_proto.ErrorInfo.verify|verify} messages.
+		 * @param message ErrorInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IErrorInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified ErrorInfo message, length delimited. Does not implicitly {@link bin_proto.ErrorInfo.verify|verify} messages.
+		 * @param message ErrorInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IErrorInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an ErrorInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns ErrorInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.ErrorInfo;
+		/**
+		 * Decodes an ErrorInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns ErrorInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.ErrorInfo;
+		/**
+		 * Verifies an ErrorInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an ErrorInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns ErrorInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.ErrorInfo;
+		/**
+		 * Creates a plain object from an ErrorInfo message. Also converts values to other types if specified.
+		 * @param message ErrorInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.ErrorInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this ErrorInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a SignalInfo. */
+	interface ISignalInfo {
+		/** SignalInfo event */
+		event?: (number | null);
+		/** SignalInfo peer */
+		peer?: (string | null);
+	}
+	/** Represents a SignalInfo. */
+	class SignalInfo implements ISignalInfo {
+		/**
+		 * Constructs a new SignalInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ISignalInfo);
+		/** SignalInfo event. */
+		public event: number;
+		/** SignalInfo peer. */
+		public peer: string;
+		/**
+		 * Creates a new SignalInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns SignalInfo instance
+		 */
+		public static create(properties?: bin_proto.ISignalInfo): bin_proto.SignalInfo;
+		/**
+		 * Encodes the specified SignalInfo message. Does not implicitly {@link bin_proto.SignalInfo.verify|verify} messages.
+		 * @param message SignalInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ISignalInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified SignalInfo message, length delimited. Does not implicitly {@link bin_proto.SignalInfo.verify|verify} messages.
+		 * @param message SignalInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ISignalInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a SignalInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns SignalInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.SignalInfo;
+		/**
+		 * Decodes a SignalInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns SignalInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.SignalInfo;
+		/**
+		 * Verifies a SignalInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a SignalInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns SignalInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.SignalInfo;
+		/**
+		 * Creates a plain object from a SignalInfo message. Also converts values to other types if specified.
+		 * @param message SignalInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.SignalInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this SignalInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a StateChange. */
+	interface IStateChange {
+		/** StateChange from */
+		from?: (string | null);
+		/** StateChange to */
+		to?: (string | null);
+		/** StateChange changedBy */
+		changedBy?: (string | null);
+	}
+	/** Represents a StateChange. */
+	class StateChange implements IStateChange {
+		/**
+		 * Constructs a new StateChange.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IStateChange);
+		/** StateChange from. */
+		public from: string;
+		/** StateChange to. */
+		public to: string;
+		/** StateChange changedBy. */
+		public changedBy: string;
+		/**
+		 * Creates a new StateChange instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns StateChange instance
+		 */
+		public static create(properties?: bin_proto.IStateChange): bin_proto.StateChange;
+		/**
+		 * Encodes the specified StateChange message. Does not implicitly {@link bin_proto.StateChange.verify|verify} messages.
+		 * @param message StateChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IStateChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified StateChange message, length delimited. Does not implicitly {@link bin_proto.StateChange.verify|verify} messages.
+		 * @param message StateChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IStateChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a StateChange message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns StateChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.StateChange;
+		/**
+		 * Decodes a StateChange message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns StateChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.StateChange;
+		/**
+		 * Verifies a StateChange message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a StateChange message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns StateChange
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.StateChange;
+		/**
+		 * Creates a plain object from a StateChange message. Also converts values to other types if specified.
+		 * @param message StateChange
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.StateChange, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this StateChange to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a ConnectionInfo. */
+	interface IConnectionInfo {
+		/** ConnectionInfo mediaFlow */
+		mediaFlow?: (number | null);
+		/** ConnectionInfo remoteParticipant */
+		remoteParticipant?: (string | null);
+		/** ConnectionInfo iceTransportPolicy */
+		iceTransportPolicy?: (string | null);
+		/** ConnectionInfo iceServerCount */
+		iceServerCount?: (number | null);
+		/** ConnectionInfo iceServerKinds */
+		iceServerKinds?: (string[] | null);
+	}
+	/** Represents a ConnectionInfo. */
+	class ConnectionInfo implements IConnectionInfo {
+		/**
+		 * Constructs a new ConnectionInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IConnectionInfo);
+		/** ConnectionInfo mediaFlow. */
+		public mediaFlow: number;
+		/** ConnectionInfo remoteParticipant. */
+		public remoteParticipant: string;
+		/** ConnectionInfo iceTransportPolicy. */
+		public iceTransportPolicy: string;
+		/** ConnectionInfo iceServerCount. */
+		public iceServerCount: number;
+		/** ConnectionInfo iceServerKinds. */
+		public iceServerKinds: string[];
+		/**
+		 * Creates a new ConnectionInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns ConnectionInfo instance
+		 */
+		public static create(properties?: bin_proto.IConnectionInfo): bin_proto.ConnectionInfo;
+		/**
+		 * Encodes the specified ConnectionInfo message. Does not implicitly {@link bin_proto.ConnectionInfo.verify|verify} messages.
+		 * @param message ConnectionInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IConnectionInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified ConnectionInfo message, length delimited. Does not implicitly {@link bin_proto.ConnectionInfo.verify|verify} messages.
+		 * @param message ConnectionInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IConnectionInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a ConnectionInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns ConnectionInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.ConnectionInfo;
+		/**
+		 * Decodes a ConnectionInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns ConnectionInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.ConnectionInfo;
+		/**
+		 * Verifies a ConnectionInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a ConnectionInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns ConnectionInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.ConnectionInfo;
+		/**
+		 * Creates a plain object from a ConnectionInfo message. Also converts values to other types if specified.
+		 * @param message ConnectionInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.ConnectionInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this ConnectionInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a SelectedPath. */
+	interface ISelectedPath {
+		/** SelectedPath localType */
+		localType?: (bin_proto.CandidateType | null);
+		/** SelectedPath remoteType */
+		remoteType?: (bin_proto.CandidateType | null);
+		/** SelectedPath protocol */
+		protocol?: (string | null);
+		/** SelectedPath relayProtocol */
+		relayProtocol?: (string | null);
+		/** SelectedPath networkType */
+		networkType?: (bin_proto.NetworkType | null);
+		/** SelectedPath vpn */
+		vpn?: (boolean | null);
+		/** SelectedPath localPublicIp */
+		localPublicIp?: (string | null);
+		/** SelectedPath remotePublicIp */
+		remotePublicIp?: (string | null);
+		/** SelectedPath localAddressKind */
+		localAddressKind?: (bin_proto.AddressKind | null);
+		/** SelectedPath remoteAddressKind */
+		remoteAddressKind?: (bin_proto.AddressKind | null);
+	}
+	/** Represents a SelectedPath. */
+	class SelectedPath implements ISelectedPath {
+		/**
+		 * Constructs a new SelectedPath.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ISelectedPath);
+		/** SelectedPath localType. */
+		public localType: bin_proto.CandidateType;
+		/** SelectedPath remoteType. */
+		public remoteType: bin_proto.CandidateType;
+		/** SelectedPath protocol. */
+		public protocol: string;
+		/** SelectedPath relayProtocol. */
+		public relayProtocol: string;
+		/** SelectedPath networkType. */
+		public networkType: bin_proto.NetworkType;
+		/** SelectedPath vpn. */
+		public vpn: boolean;
+		/** SelectedPath localPublicIp. */
+		public localPublicIp: string;
+		/** SelectedPath remotePublicIp. */
+		public remotePublicIp: string;
+		/** SelectedPath localAddressKind. */
+		public localAddressKind: bin_proto.AddressKind;
+		/** SelectedPath remoteAddressKind. */
+		public remoteAddressKind: bin_proto.AddressKind;
+		/**
+		 * Creates a new SelectedPath instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns SelectedPath instance
+		 */
+		public static create(properties?: bin_proto.ISelectedPath): bin_proto.SelectedPath;
+		/**
+		 * Encodes the specified SelectedPath message. Does not implicitly {@link bin_proto.SelectedPath.verify|verify} messages.
+		 * @param message SelectedPath message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ISelectedPath, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified SelectedPath message, length delimited. Does not implicitly {@link bin_proto.SelectedPath.verify|verify} messages.
+		 * @param message SelectedPath message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ISelectedPath, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a SelectedPath message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns SelectedPath
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.SelectedPath;
+		/**
+		 * Decodes a SelectedPath message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns SelectedPath
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.SelectedPath;
+		/**
+		 * Verifies a SelectedPath message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a SelectedPath message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns SelectedPath
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.SelectedPath;
+		/**
+		 * Creates a plain object from a SelectedPath message. Also converts values to other types if specified.
+		 * @param message SelectedPath
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.SelectedPath, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this SelectedPath to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** CandidateType enum. */
+	enum CandidateType {
+		CandidateTypeUnspecified = 0,
+		CandidateTypeHost = 1,
+		CandidateTypeSrflx = 2,
+		CandidateTypePrflx = 3,
+		CandidateTypeRelay = 4
+	}
+	/** AddressKind enum. */
+	enum AddressKind {
+		AddressKindUnspecified = 0,
+		AddressKindPublic = 1,
+		AddressKindPrivate = 2,
+		AddressKindLinkLocal = 3,
+		AddressKindMdns = 4,
+		AddressKindLoopback = 5
+	}
+	/** Properties of an IceGathering. */
+	interface IIceGathering {
+		/** IceGathering hostCount */
+		hostCount?: (number | null);
+		/** IceGathering srflxCount */
+		srflxCount?: (number | null);
+		/** IceGathering relayCount */
+		relayCount?: (number | null);
+		/** IceGathering errorCount */
+		errorCount?: (number | null);
+		/** IceGathering durationMs */
+		durationMs?: (number | null);
+		/** IceGathering errorUrl */
+		errorUrl?: (string | null);
+		/** IceGathering errorCode */
+		errorCode?: (number | null);
+		/** IceGathering errorText */
+		errorText?: (string | null);
+	}
+	/** Represents an IceGathering. */
+	class IceGathering implements IIceGathering {
+		/**
+		 * Constructs a new IceGathering.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IIceGathering);
+		/** IceGathering hostCount. */
+		public hostCount: number;
+		/** IceGathering srflxCount. */
+		public srflxCount: number;
+		/** IceGathering relayCount. */
+		public relayCount: number;
+		/** IceGathering errorCount. */
+		public errorCount: number;
+		/** IceGathering durationMs. */
+		public durationMs: number;
+		/** IceGathering errorUrl. */
+		public errorUrl: string;
+		/** IceGathering errorCode. */
+		public errorCode: number;
+		/** IceGathering errorText. */
+		public errorText: string;
+		/**
+		 * Creates a new IceGathering instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns IceGathering instance
+		 */
+		public static create(properties?: bin_proto.IIceGathering): bin_proto.IceGathering;
+		/**
+		 * Encodes the specified IceGathering message. Does not implicitly {@link bin_proto.IceGathering.verify|verify} messages.
+		 * @param message IceGathering message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IIceGathering, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified IceGathering message, length delimited. Does not implicitly {@link bin_proto.IceGathering.verify|verify} messages.
+		 * @param message IceGathering message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IIceGathering, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an IceGathering message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns IceGathering
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.IceGathering;
+		/**
+		 * Decodes an IceGathering message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns IceGathering
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.IceGathering;
+		/**
+		 * Verifies an IceGathering message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an IceGathering message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns IceGathering
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.IceGathering;
+		/**
+		 * Creates a plain object from an IceGathering message. Also converts values to other types if specified.
+		 * @param message IceGathering
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.IceGathering, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this IceGathering to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a TrackInfo. */
+	interface ITrackInfo {
+		/** TrackInfo kind */
+		kind?: (bin_proto.MediaKind | null);
+		/** TrackInfo action */
+		action?: (string | null);
+		/** TrackInfo remoteParticipant */
+		remoteParticipant?: (string | null);
+		/** TrackInfo readyState */
+		readyState?: (string | null);
+		/** TrackInfo source */
+		source?: (string | null);
+	}
+	/** Represents a TrackInfo. */
+	class TrackInfo implements ITrackInfo {
+		/**
+		 * Constructs a new TrackInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ITrackInfo);
+		/** TrackInfo kind. */
+		public kind: bin_proto.MediaKind;
+		/** TrackInfo action. */
+		public action: string;
+		/** TrackInfo remoteParticipant. */
+		public remoteParticipant: string;
+		/** TrackInfo readyState. */
+		public readyState: string;
+		/** TrackInfo source. */
+		public source: string;
+		/**
+		 * Creates a new TrackInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns TrackInfo instance
+		 */
+		public static create(properties?: bin_proto.ITrackInfo): bin_proto.TrackInfo;
+		/**
+		 * Encodes the specified TrackInfo message. Does not implicitly {@link bin_proto.TrackInfo.verify|verify} messages.
+		 * @param message TrackInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ITrackInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified TrackInfo message, length delimited. Does not implicitly {@link bin_proto.TrackInfo.verify|verify} messages.
+		 * @param message TrackInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ITrackInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a TrackInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns TrackInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.TrackInfo;
+		/**
+		 * Decodes a TrackInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns TrackInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.TrackInfo;
+		/**
+		 * Verifies a TrackInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a TrackInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns TrackInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.TrackInfo;
+		/**
+		 * Creates a plain object from a TrackInfo message. Also converts values to other types if specified.
+		 * @param message TrackInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.TrackInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this TrackInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** MediaKind enum. */
+	enum MediaKind {
+		MediaKindUnspecified = 0,
+		MediaKindAudio = 1,
+		MediaKindVideo = 2
+	}
+	/** Properties of a ParticipantMedia. */
+	interface IParticipantMedia {
+		/** ParticipantMedia participant */
+		participant?: (string | null);
+		/** ParticipantMedia muted */
+		muted?: (boolean | null);
+		/** ParticipantMedia videoOn */
+		videoOn?: (boolean | null);
+		/** ParticipantMedia screenSharing */
+		screenSharing?: (boolean | null);
+		/** ParticipantMedia changedBy */
+		changedBy?: (string | null);
+		/** ParticipantMedia byPolicy */
+		byPolicy?: (boolean | null);
+	}
+	/** Represents a ParticipantMedia. */
+	class ParticipantMedia implements IParticipantMedia {
+		/**
+		 * Constructs a new ParticipantMedia.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IParticipantMedia);
+		/** ParticipantMedia participant. */
+		public participant: string;
+		/** ParticipantMedia muted. */
+		public muted: boolean;
+		/** ParticipantMedia videoOn. */
+		public videoOn: boolean;
+		/** ParticipantMedia screenSharing. */
+		public screenSharing: boolean;
+		/** ParticipantMedia changedBy. */
+		public changedBy: string;
+		/** ParticipantMedia byPolicy. */
+		public byPolicy: boolean;
+		/**
+		 * Creates a new ParticipantMedia instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns ParticipantMedia instance
+		 */
+		public static create(properties?: bin_proto.IParticipantMedia): bin_proto.ParticipantMedia;
+		/**
+		 * Encodes the specified ParticipantMedia message. Does not implicitly {@link bin_proto.ParticipantMedia.verify|verify} messages.
+		 * @param message ParticipantMedia message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IParticipantMedia, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified ParticipantMedia message, length delimited. Does not implicitly {@link bin_proto.ParticipantMedia.verify|verify} messages.
+		 * @param message ParticipantMedia message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IParticipantMedia, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a ParticipantMedia message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns ParticipantMedia
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.ParticipantMedia;
+		/**
+		 * Decodes a ParticipantMedia message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns ParticipantMedia
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.ParticipantMedia;
+		/**
+		 * Verifies a ParticipantMedia message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a ParticipantMedia message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns ParticipantMedia
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.ParticipantMedia;
+		/**
+		 * Creates a plain object from a ParticipantMedia message. Also converts values to other types if specified.
+		 * @param message ParticipantMedia
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.ParticipantMedia, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this ParticipantMedia to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a NetworkChange. */
+	interface INetworkChange {
+		/** NetworkChange networkType */
+		networkType?: (bin_proto.NetworkType | null);
+		/** NetworkChange cellularGeneration */
+		cellularGeneration?: (string | null);
+	}
+	/** Represents a NetworkChange. */
+	class NetworkChange implements INetworkChange {
+		/**
+		 * Constructs a new NetworkChange.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.INetworkChange);
+		/** NetworkChange networkType. */
+		public networkType: bin_proto.NetworkType;
+		/** NetworkChange cellularGeneration. */
+		public cellularGeneration: string;
+		/**
+		 * Creates a new NetworkChange instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns NetworkChange instance
+		 */
+		public static create(properties?: bin_proto.INetworkChange): bin_proto.NetworkChange;
+		/**
+		 * Encodes the specified NetworkChange message. Does not implicitly {@link bin_proto.NetworkChange.verify|verify} messages.
+		 * @param message NetworkChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.INetworkChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified NetworkChange message, length delimited. Does not implicitly {@link bin_proto.NetworkChange.verify|verify} messages.
+		 * @param message NetworkChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.INetworkChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a NetworkChange message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns NetworkChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.NetworkChange;
+		/**
+		 * Decodes a NetworkChange message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns NetworkChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.NetworkChange;
+		/**
+		 * Verifies a NetworkChange message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a NetworkChange message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns NetworkChange
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.NetworkChange;
+		/**
+		 * Creates a plain object from a NetworkChange message. Also converts values to other types if specified.
+		 * @param message NetworkChange
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.NetworkChange, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this NetworkChange to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of an AppStateChange. */
+	interface IAppStateChange {
+		/** AppStateChange state */
+		state?: (string | null);
+	}
+	/** Represents an AppStateChange. */
+	class AppStateChange implements IAppStateChange {
+		/**
+		 * Constructs a new AppStateChange.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IAppStateChange);
+		/** AppStateChange state. */
+		public state: string;
+		/**
+		 * Creates a new AppStateChange instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns AppStateChange instance
+		 */
+		public static create(properties?: bin_proto.IAppStateChange): bin_proto.AppStateChange;
+		/**
+		 * Encodes the specified AppStateChange message. Does not implicitly {@link bin_proto.AppStateChange.verify|verify} messages.
+		 * @param message AppStateChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IAppStateChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified AppStateChange message, length delimited. Does not implicitly {@link bin_proto.AppStateChange.verify|verify} messages.
+		 * @param message AppStateChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IAppStateChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an AppStateChange message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns AppStateChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.AppStateChange;
+		/**
+		 * Decodes an AppStateChange message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns AppStateChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.AppStateChange;
+		/**
+		 * Verifies an AppStateChange message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an AppStateChange message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns AppStateChange
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.AppStateChange;
+		/**
+		 * Creates a plain object from an AppStateChange message. Also converts values to other types if specified.
+		 * @param message AppStateChange
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.AppStateChange, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this AppStateChange to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a DeviceChange. */
+	interface IDeviceChange {
+		/** DeviceChange kind */
+		kind?: (bin_proto.MediaKind | null);
+		/** DeviceChange route */
+		route?: (string | null);
+		/** DeviceChange action */
+		action?: (string | null);
+		/** DeviceChange role */
+		role?: (bin_proto.DeviceRole | null);
+		/** DeviceChange label */
+		label?: (string | null);
+	}
+	/** Represents a DeviceChange. */
+	class DeviceChange implements IDeviceChange {
+		/**
+		 * Constructs a new DeviceChange.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IDeviceChange);
+		/** DeviceChange kind. */
+		public kind: bin_proto.MediaKind;
+		/** DeviceChange route. */
+		public route: string;
+		/** DeviceChange action. */
+		public action: string;
+		/** DeviceChange role. */
+		public role: bin_proto.DeviceRole;
+		/** DeviceChange label. */
+		public label: string;
+		/**
+		 * Creates a new DeviceChange instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns DeviceChange instance
+		 */
+		public static create(properties?: bin_proto.IDeviceChange): bin_proto.DeviceChange;
+		/**
+		 * Encodes the specified DeviceChange message. Does not implicitly {@link bin_proto.DeviceChange.verify|verify} messages.
+		 * @param message DeviceChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IDeviceChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified DeviceChange message, length delimited. Does not implicitly {@link bin_proto.DeviceChange.verify|verify} messages.
+		 * @param message DeviceChange message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IDeviceChange, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a DeviceChange message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns DeviceChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.DeviceChange;
+		/**
+		 * Decodes a DeviceChange message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns DeviceChange
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.DeviceChange;
+		/**
+		 * Verifies a DeviceChange message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a DeviceChange message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns DeviceChange
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.DeviceChange;
+		/**
+		 * Creates a plain object from a DeviceChange message. Also converts values to other types if specified.
+		 * @param message DeviceChange
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.DeviceChange, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this DeviceChange to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** DeviceRole enum. */
+	enum DeviceRole {
+		DeviceRoleUnspecified = 0,
+		DeviceRoleMicrophone = 1,
+		DeviceRoleSpeaker = 2,
+		DeviceRoleCamera = 3
+	}
+	/** Properties of a CodecInfo. */
+	interface ICodecInfo {
+		/** CodecInfo kind */
+		kind?: (bin_proto.MediaKind | null);
+		/** CodecInfo outbound */
+		outbound?: (boolean | null);
+		/** CodecInfo mimeType */
+		mimeType?: (string | null);
+		/** CodecInfo clockRate */
+		clockRate?: (number | null);
+		/** CodecInfo remoteParticipant */
+		remoteParticipant?: (string | null);
+	}
+	/** Represents a CodecInfo. */
+	class CodecInfo implements ICodecInfo {
+		/**
+		 * Constructs a new CodecInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ICodecInfo);
+		/** CodecInfo kind. */
+		public kind: bin_proto.MediaKind;
+		/** CodecInfo outbound. */
+		public outbound: boolean;
+		/** CodecInfo mimeType. */
+		public mimeType: string;
+		/** CodecInfo clockRate. */
+		public clockRate: number;
+		/** CodecInfo remoteParticipant. */
+		public remoteParticipant: string;
+		/**
+		 * Creates a new CodecInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns CodecInfo instance
+		 */
+		public static create(properties?: bin_proto.ICodecInfo): bin_proto.CodecInfo;
+		/**
+		 * Encodes the specified CodecInfo message. Does not implicitly {@link bin_proto.CodecInfo.verify|verify} messages.
+		 * @param message CodecInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ICodecInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified CodecInfo message, length delimited. Does not implicitly {@link bin_proto.CodecInfo.verify|verify} messages.
+		 * @param message CodecInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ICodecInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a CodecInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns CodecInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.CodecInfo;
+		/**
+		 * Decodes a CodecInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns CodecInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.CodecInfo;
+		/**
+		 * Verifies a CodecInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a CodecInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns CodecInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.CodecInfo;
+		/**
+		 * Creates a plain object from a CodecInfo message. Also converts values to other types if specified.
+		 * @param message CodecInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.CodecInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this CodecInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of an EndInfo. */
+	interface IEndInfo {
+		/** EndInfo reason */
+		reason?: (bin_proto.CallEndReason | null);
+		/** EndInfo by */
+		by?: (string | null);
+	}
+	/** Represents an EndInfo. */
+	class EndInfo implements IEndInfo {
+		/**
+		 * Constructs a new EndInfo.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IEndInfo);
+		/** EndInfo reason. */
+		public reason: bin_proto.CallEndReason;
+		/** EndInfo by. */
+		public by: string;
+		/**
+		 * Creates a new EndInfo instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns EndInfo instance
+		 */
+		public static create(properties?: bin_proto.IEndInfo): bin_proto.EndInfo;
+		/**
+		 * Encodes the specified EndInfo message. Does not implicitly {@link bin_proto.EndInfo.verify|verify} messages.
+		 * @param message EndInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IEndInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified EndInfo message, length delimited. Does not implicitly {@link bin_proto.EndInfo.verify|verify} messages.
+		 * @param message EndInfo message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IEndInfo, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an EndInfo message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns EndInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.EndInfo;
+		/**
+		 * Decodes an EndInfo message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns EndInfo
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.EndInfo;
+		/**
+		 * Verifies an EndInfo message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an EndInfo message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns EndInfo
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.EndInfo;
+		/**
+		 * Creates a plain object from an EndInfo message. Also converts values to other types if specified.
+		 * @param message EndInfo
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.EndInfo, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this EndInfo to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** CallEndReason enum. */
+	enum CallEndReason {
+		CallEndReasonUnspecified = 0,
+		CallEndReasonLocalHangup = 1,
+		CallEndReasonRemoteHangup = 2,
+		CallEndReasonClosedByHost = 3,
+		CallEndReasonNetworkLost = 4,
+		CallEndReasonIceFailed = 5,
+		CallEndReasonMediaPermissionDenied = 6,
+		CallEndReasonRejected = 7,
+		CallEndReasonNoAnswer = 8,
+		CallEndReasonFailed = 9,
+		CallEndReasonTimedOut = 20,
+		CallEndReasonRemoved = 21,
+		CallEndReasonCallClosed = 22,
+		CallEndReasonClientGone = 23
+	}
+	/** Properties of a TelemetryDrop. */
+	interface ITelemetryDrop {
+		/** TelemetryDrop events */
+		events?: (number | null);
+		/** TelemetryDrop sampleBlocks */
+		sampleBlocks?: (number | null);
+		/** TelemetryDrop logLines */
+		logLines?: (number | null);
+		/** TelemetryDrop reason */
+		reason?: (string | null);
+	}
+	/** Represents a TelemetryDrop. */
+	class TelemetryDrop implements ITelemetryDrop {
+		/**
+		 * Constructs a new TelemetryDrop.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ITelemetryDrop);
+		/** TelemetryDrop events. */
+		public events: number;
+		/** TelemetryDrop sampleBlocks. */
+		public sampleBlocks: number;
+		/** TelemetryDrop logLines. */
+		public logLines: number;
+		/** TelemetryDrop reason. */
+		public reason: string;
+		/**
+		 * Creates a new TelemetryDrop instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns TelemetryDrop instance
+		 */
+		public static create(properties?: bin_proto.ITelemetryDrop): bin_proto.TelemetryDrop;
+		/**
+		 * Encodes the specified TelemetryDrop message. Does not implicitly {@link bin_proto.TelemetryDrop.verify|verify} messages.
+		 * @param message TelemetryDrop message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ITelemetryDrop, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified TelemetryDrop message, length delimited. Does not implicitly {@link bin_proto.TelemetryDrop.verify|verify} messages.
+		 * @param message TelemetryDrop message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ITelemetryDrop, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a TelemetryDrop message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns TelemetryDrop
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.TelemetryDrop;
+		/**
+		 * Decodes a TelemetryDrop message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns TelemetryDrop
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.TelemetryDrop;
+		/**
+		 * Verifies a TelemetryDrop message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a TelemetryDrop message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns TelemetryDrop
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.TelemetryDrop;
+		/**
+		 * Creates a plain object from a TelemetryDrop message. Also converts values to other types if specified.
+		 * @param message TelemetryDrop
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.TelemetryDrop, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this TelemetryDrop to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of an AppEvent. */
+	interface IAppEvent {
+		/** AppEvent name */
+		name?: (string | null);
+		/** AppEvent data */
+		data?: ({
+			[k: string]: string;
+		} | null);
+	}
+	/** Represents an AppEvent. */
+	class AppEvent implements IAppEvent {
+		/**
+		 * Constructs a new AppEvent.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.IAppEvent);
+		/** AppEvent name. */
+		public name: string;
+		/** AppEvent data. */
+		public data: {
+			[k: string]: string;
+		};
+		/**
+		 * Creates a new AppEvent instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns AppEvent instance
+		 */
+		public static create(properties?: bin_proto.IAppEvent): bin_proto.AppEvent;
+		/**
+		 * Encodes the specified AppEvent message. Does not implicitly {@link bin_proto.AppEvent.verify|verify} messages.
+		 * @param message AppEvent message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.IAppEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified AppEvent message, length delimited. Does not implicitly {@link bin_proto.AppEvent.verify|verify} messages.
+		 * @param message AppEvent message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.IAppEvent, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes an AppEvent message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns AppEvent
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.AppEvent;
+		/**
+		 * Decodes an AppEvent message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns AppEvent
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.AppEvent;
+		/**
+		 * Verifies an AppEvent message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates an AppEvent message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns AppEvent
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.AppEvent;
+		/**
+		 * Creates a plain object from an AppEvent message. Also converts values to other types if specified.
+		 * @param message AppEvent
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.AppEvent, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this AppEvent to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
+	}
+	/** Properties of a LogLine. */
+	interface ILogLine {
+		/** LogLine offsetMs */
+		offsetMs?: (Long | null);
+		/** LogLine level */
+		level?: (bin_proto.TelemetryLevel | null);
+		/** LogLine module */
+		module?: (string | null);
+		/** LogLine key */
+		key?: (string | null);
+		/** LogLine code */
+		code?: (number | null);
+		/** LogLine message */
+		message?: (string | null);
+		/** LogLine repeatCount */
+		repeatCount?: (number | null);
+		/** LogLine connectionId */
+		connectionId?: (string | null);
+	}
+	/** Represents a LogLine. */
+	class LogLine implements ILogLine {
+		/**
+		 * Constructs a new LogLine.
+		 * @param [properties] Properties to set
+		 */
+		constructor(properties?: bin_proto.ILogLine);
+		/** LogLine offsetMs. */
+		public offsetMs: Long;
+		/** LogLine level. */
+		public level: bin_proto.TelemetryLevel;
+		/** LogLine module. */
+		public module: string;
+		/** LogLine key. */
+		public key: string;
+		/** LogLine code. */
+		public code: number;
+		/** LogLine message. */
+		public message: string;
+		/** LogLine repeatCount. */
+		public repeatCount: number;
+		/** LogLine connectionId. */
+		public connectionId: string;
+		/**
+		 * Creates a new LogLine instance using the specified properties.
+		 * @param [properties] Properties to set
+		 * @returns LogLine instance
+		 */
+		public static create(properties?: bin_proto.ILogLine): bin_proto.LogLine;
+		/**
+		 * Encodes the specified LogLine message. Does not implicitly {@link bin_proto.LogLine.verify|verify} messages.
+		 * @param message LogLine message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encode(message: bin_proto.ILogLine, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Encodes the specified LogLine message, length delimited. Does not implicitly {@link bin_proto.LogLine.verify|verify} messages.
+		 * @param message LogLine message or plain object to encode
+		 * @param [writer] Writer to encode to
+		 * @returns Writer
+		 */
+		public static encodeDelimited(message: bin_proto.ILogLine, writer?: $protobuf.Writer): $protobuf.Writer;
+		/**
+		 * Decodes a LogLine message from the specified reader or buffer.
+		 * @param reader Reader or buffer to decode from
+		 * @param [length] Message length if known beforehand
+		 * @returns LogLine
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decode(reader: ($protobuf.Reader | Uint8Array), length?: number): bin_proto.LogLine;
+		/**
+		 * Decodes a LogLine message from the specified reader or buffer, length delimited.
+		 * @param reader Reader or buffer to decode from
+		 * @returns LogLine
+		 * @throws {Error} If the payload is not a reader or valid buffer
+		 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+		 */
+		public static decodeDelimited(reader: ($protobuf.Reader | Uint8Array)): bin_proto.LogLine;
+		/**
+		 * Verifies a LogLine message.
+		 * @param message Plain object to verify
+		 * @returns `null` if valid, otherwise the reason why it is not
+		 */
+		public static verify(message: {
+			[k: string]: any;
+		}): (string | null);
+		/**
+		 * Creates a LogLine message from a plain object. Also converts values to their respective internal types.
+		 * @param object Plain object
+		 * @returns LogLine
+		 */
+		public static fromObject(object: {
+			[k: string]: any;
+		}): bin_proto.LogLine;
+		/**
+		 * Creates a plain object from a LogLine message. Also converts values to other types if specified.
+		 * @param message LogLine
+		 * @param [options] Conversion options
+		 * @returns Plain object
+		 */
+		public static toObject(message: bin_proto.LogLine, options?: $protobuf.IConversionOptions): {
+			[k: string]: any;
+		};
+		/**
+		 * Converts this LogLine to JSON.
+		 * @returns JSON object
+		 */
+		public toJSON(): {
+			[k: string]: any;
+		};
 	}
 }
 declare namespace google {
@@ -20304,6 +22471,18 @@ declare class SceytChat {
 	 */
 	sendCallTelemetry: (batch: ICallTelemetryBatch) => Promise<void>;
 	/**
+	 * Sends a call diagnostics batch (call events and log lines of one join attempt) to the server. Used by the
+	 * call SDK.
+	 *
+	 * Settled like {@link SceytChat.sendCallTelemetry}: a rejected batch fails with code `9909` and the reject reason
+	 * as its `type` (e.g. `'TelemetryRejectReasonDisabled'`); don't send it again. A batch that times out or fails
+	 * while disconnected can be sent again with the same `batchId`, once its previous send has settled.
+	 *
+	 * @param batch - The {@link ICallDiagnosticsBatch} to send, with a nonempty `batchId`
+	 * @returns A promise that resolves when the server has acknowledged the batch
+	 */
+	sendCallDiagnostics: (batch: ICallDiagnosticsBatch) => Promise<void>;
+	/**
 	 * Adds user IDs to the exclusion list for a given privacy setting.
 	 *
 	 * @param privacyParameter - The privacy parameter key to modify (e.g. presence state, last active)
@@ -21306,6 +23485,10 @@ export declare class PinnedMessageListQueryBuilder extends QueryBuilder {
 }
 
 export {
+	ICallDiagnosticLogSettings as CallDiagnosticLogSettings,
+	ICallDiagnosticsBatch as CallDiagnosticsBatch,
+	ICallEvent as CallEvent,
+	ICallLogLine as CallLogLine,
 	ICallTelemetryBatch as CallTelemetryBatch,
 	IDownloadOptions as DownloadOptions,
 	IEncryptedUploadResult as EncryptedUploadResult,
